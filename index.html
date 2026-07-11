@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bassant Adel — Motion Design Reel 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0E0E0D;
+    --ink-2: #171715;
+    --ivory: #F1EADB;
+    --ivory-dim: #C4BDAE;
+    --mute: #6E685C;
+    --persimmon: #E85C33;
+    --line: #2A2924;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink);
+    color: var(--ivory);
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-weight: 400;
+    line-height: 1.5;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection { background: var(--persimmon); color: var(--ink); }
+
+  /* ─── TICKER ────────────────────────────────────── */
+  .ticker {
+    border-bottom: 1px solid var(--line);
+    background: var(--ink);
+    overflow: hidden;
+    padding: 14px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ivory-dim);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+    background: rgba(14, 14, 13, 0.85);
+  }
+  .ticker-track {
+    display: flex;
+    white-space: nowrap;
+    animation: scroll 40s linear infinite;
+    width: max-content;
+  }
+  .ticker-track span {
+    padding: 0 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .ticker-track span::after {
+    content: "●";
+    color: var(--persimmon);
+    font-size: 8px;
+  }
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ─── LAYOUT ────────────────────────────────────── */
+  .wrap {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  /* ─── HERO ────────────────────────────────────── */
+  .hero {
+    padding: 120px 0 80px;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--persimmon);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-meta::before {
+    content: "";
+    display: inline-block;
+    width: 32px;
+    height: 1px;
+    background: var(--persimmon);
+  }
+  .hero h1 {
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400;
+    font-size: clamp(64px, 11vw, 168px);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    margin-bottom: 40px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--persimmon);
+  }
+  .hero-sub {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    margin-top: 60px;
+    align-items: end;
+  }
+  .hero-sub-left p {
+    font-size: 20px;
+    line-height: 1.5;
+    color: var(--ivory-dim);
+    max-width: 500px;
+  }
+  .hero-sub-left p em {
+    color: var(--ivory);
+    font-style: normal;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    justify-content: flex-end;
+  }
+  .stat {
+    text-align: right;
+  }
+  .stat-num {
+    font-family: 'Instrument Serif', serif;
+    font-size: 56px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--ivory);
+  }
+  .stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mute);
+    margin-top: 8px;
+  }
+
+  /* ─── SECTION HEADERS ──────────────────────────────── */
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 80px 0 40px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 60px;
+  }
+  .section-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: 40px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  .section-title em {
+    font-style: italic;
+    color: var(--persimmon);
+  }
+  .section-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mute);
+  }
+
+  /* ─── PROJECT ROW ────────────────────────────────── */
+  .project {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 80px;
+    padding: 80px 0;
+    border-bottom: 1px solid var(--line);
+    align-items: start;
+  }
+  .project:last-of-type { border-bottom: none; }
+
+  .project-video {
+    position: relative;
+    aspect-ratio: 9/16;
+    background: var(--ink-2);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  }
+  .project-video video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .project-video::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 0 0 1px rgba(241, 234, 219, 0.08);
+    border-radius: 4px;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .project-info { padding-top: 8px; }
+
+  .project-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--persimmon);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .project-number::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: var(--line);
+  }
+
+  .project-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: 64px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+  .project-tagline {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 20px;
+    color: var(--ivory-dim);
+    margin-bottom: 32px;
+  }
+
+  .project-brief {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--ivory-dim);
+    max-width: 560px;
+    margin-bottom: 32px;
+  }
+  .project-brief strong {
+    color: var(--ivory);
+    font-weight: 500;
+  }
+
+  .project-details {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    max-width: 560px;
+  }
+  .detail-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mute);
+    margin-bottom: 6px;
+  }
+  .detail-value {
+    font-size: 14px;
+    color: var(--ivory);
+  }
+
+  /* ─── PROCESS ────────────────────────────────── */
+  .process {
+    padding: 100px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    margin-top: 40px;
+  }
+  .process-step {
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .step-num {
+    font-family: 'Instrument Serif', serif;
+    font-size: 48px;
+    color: var(--persimmon);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+  .step-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: 22px;
+    margin-bottom: 12px;
+  }
+  .step-desc {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ivory-dim);
+  }
+
+  /* ─── CONTACT ────────────────────────────────── */
+  .contact {
+    padding: 140px 0 80px;
+  }
+  .contact-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--persimmon);
+    margin-bottom: 32px;
+  }
+  .contact h2 {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(56px, 8vw, 120px);
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin-bottom: 48px;
+  }
+  .contact h2 em {
+    font-style: italic;
+    color: var(--persimmon);
+  }
+  .contact-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 40px;
+    padding-top: 40px;
+    border-top: 1px solid var(--line);
+  }
+  .contact-item .detail-label { margin-bottom: 10px; }
+  .contact-item a {
+    color: var(--ivory);
+    text-decoration: none;
+    font-size: 22px;
+    font-family: 'Instrument Serif', serif;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 4px;
+    transition: color 0.2s, border-color 0.2s;
+    display: inline-block;
+  }
+  .contact-item a:hover {
+    color: var(--persimmon);
+    border-color: var(--persimmon);
+  }
+  .contact-item .plain {
+    font-size: 22px;
+    font-family: 'Instrument Serif', serif;
+    color: var(--ivory);
+  }
+
+  /* ─── FOOTER ────────────────────────────────── */
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 30px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mute);
+  }
+  footer .wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* ─── RESPONSIVE ────────────────────────────────── */
+  @media (max-width: 900px) {
+    .wrap { padding: 0 24px; }
+    .hero { padding: 60px 0 50px; }
+    .hero-sub { grid-template-columns: 1fr; gap: 40px; }
+    .hero-stats { justify-content: flex-start; gap: 30px; }
+    .stat-num { font-size: 40px; }
+    .project {
+      grid-template-columns: 1fr;
+      gap: 40px;
+      padding: 60px 0;
+    }
+    .project-video { max-width: 280px; }
+    .project-title { font-size: 44px; }
+    .section-head { flex-direction: column; gap: 12px; align-items: flex-start; padding: 60px 0 30px; }
+    .process-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
+    .contact { padding: 80px 0 60px; }
+    .contact-info { grid-template-columns: 1fr; gap: 30px; }
+    .project-details { grid-template-columns: repeat(2, 1fr); }
+    footer .wrap { flex-direction: column; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── TICKER ────────────────────────────────────── -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span>Motion Design Reel 2026</span>
+    <span>AI-Directed Video</span>
+    <span>Brand Identity in Motion</span>
+    <span>Bassant Adel</span>
+    <span>Cairo · Global</span>
+    <span>Now Booking Q3—Q4</span>
+    <span>Motion Design Reel 2026</span>
+    <span>AI-Directed Video</span>
+    <span>Brand Identity in Motion</span>
+    <span>Bassant Adel</span>
+    <span>Cairo · Global</span>
+    <span>Now Booking Q3—Q4</span>
+  </div>
+</div>
+
+<!-- ─── HERO ────────────────────────────────────── -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-meta">Reel / Vol. 01 · 2026</div>
+    <h1>A motion<br>designer directing<br><em>with AI.</em></h1>
+    <div class="hero-sub">
+      <div class="hero-sub-left">
+        <p>I'm <em>Bassant Adel</em> — a motion designer and social media specialist crafting brand films for tech, lifestyle, and education. I direct AI generation tools like a camera and edit suite, translating brand strategy into short, cinematic pieces built to scroll and stop the thumb.</p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num">03</div>
+          <div class="stat-label">Featured<br>Projects</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">9:16</div>
+          <div class="stat-label">Reels /<br>Vertical</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">2026</div>
+          <div class="stat-label">Current<br>Reel</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FEATURED WORK ────────────────────────────────── -->
+<section class="wrap">
+  <div class="section-head">
+    <div class="section-title">Featured <em>work</em></div>
+    <div class="section-meta">Sound off · Autoplaying · Vertical</div>
+  </div>
+
+  <!-- PROJECT 01 · ORBIQ -->
+  <article class="project">
+    <div class="project-video">
+      <video autoplay muted loop playsinline controls preload="metadata">
+        <source src="https://d8j0ntlcm91z4.cloudfront.net/user_3Ft5J7pXSLVOyZITRiLxCbtN8o2/hf_20260711_031235_4e6d90a8-6886-4184-bbf2-077ad7491462.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="project-info">
+      <div class="project-number">01 / Technology</div>
+      <h2 class="project-title">ORBIQ</h2>
+      <div class="project-tagline">"Intelligence in Motion."</div>
+      <p class="project-brief">
+        A brand identity film for <strong>ORBIQ</strong>, a fictional premium tech brand. The direction pulls from cinematic minimalism — a single form, a single light, and precise camera choreography. A polished chrome orb emerges from a charcoal void as electric blue rings ignite, orbit, and converge into the logo lock. Built for a category that lives on trust: the pacing is deliberate, the palette restrained, the payoff quiet.
+      </p>
+      <div class="project-details">
+        <div><div class="detail-label">Sector</div><div class="detail-value">Technology</div></div>
+        <div><div class="detail-label">Style</div><div class="detail-value">Cinematic</div></div>
+        <div><div class="detail-label">Duration</div><div class="detail-value">15 sec</div></div>
+        <div><div class="detail-label">Format</div><div class="detail-value">9:16 Vertical</div></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- PROJECT 02 · CITRA -->
+  <article class="project">
+    <div class="project-video">
+      <video autoplay muted loop playsinline controls preload="metadata">
+        <source src="https://d8j0ntlcm91z4.cloudfront.net/user_3Ft5J7pXSLVOyZITRiLxCbtN8o2/hf_20260711_035051_12804559-2586-4da4-b563-151d11da90ab.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="project-info">
+      <div class="project-number">02 / Beverage</div>
+      <h2 class="project-title">CITRA</h2>
+      <div class="project-tagline">"Taste the Spark."</div>
+      <p class="project-brief">
+        A hyper-motion product spot for <strong>CITRA</strong>, a fictional premium sparkling lemonade. The brief called for maximum energy in ten seconds — so every frame is a hit: ice crashing, citrus slamming into liquid, a 360° swirl around the bottle, condensation racing, carbonation exploding, all timed to a punchy cut into the logo. Sunshine yellow, coral, and aqua carry summer without needing to say the word.
+      </p>
+      <div class="project-details">
+        <div><div class="detail-label">Sector</div><div class="detail-value">Beverage</div></div>
+        <div><div class="detail-label">Style</div><div class="detail-value">Hyper-Motion</div></div>
+        <div><div class="detail-label">Duration</div><div class="detail-value">10 sec</div></div>
+        <div><div class="detail-label">Format</div><div class="detail-value">9:16 Vertical</div></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- PROJECT 03 · PAPERMIND -->
+  <article class="project">
+    <div class="project-video">
+      <video autoplay muted loop playsinline controls preload="metadata">
+        <source src="https://d8j0ntlcm91z4.cloudfront.net/user_3Ft5J7pXSLVOyZITRiLxCbtN8o2/hf_20260711_171710_771c511a-3285-4c1e-a4d7-a2fd89139af2.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="project-info">
+      <div class="project-number">03 / Education</div>
+      <h2 class="project-title">Papermind</h2>
+      <div class="project-tagline">"Big ideas, simply folded."</div>
+      <p class="project-brief">
+        A short-form explainer for <strong>Papermind</strong>, a fictional learning brand — the subject: how the brain forms memories. A layered paper-cut aesthetic makes an abstract neuroscience story feel tactile and friendly: a paper head unfolds, a golden star enters as an experience, cut-paper neurons pass the signal along, and a repetition loop thickens the memory path. Soft pastels do the heavy lifting; the closing card sits still and clear.
+      </p>
+      <div class="project-details">
+        <div><div class="detail-label">Sector</div><div class="detail-value">Education</div></div>
+        <div><div class="detail-label">Style</div><div class="detail-value">2D Paper-Cut</div></div>
+        <div><div class="detail-label">Duration</div><div class="detail-value">15 sec</div></div>
+        <div><div class="detail-label">Format</div><div class="detail-value">9:16 Vertical</div></div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ─── PROCESS ────────────────────────────────── -->
+<section class="process">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-title">How I <em>work</em></div>
+      <div class="section-meta">Method · From brief to reel</div>
+    </div>
+    <div class="process-grid">
+      <div class="process-step">
+        <div class="step-num">01</div>
+        <div class="step-title">Brand direction</div>
+        <p class="step-desc">Every project starts with strategy — audience, tone, story arc, and the single frame the reel needs to earn.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">02</div>
+        <div class="step-title">Key visual</div>
+        <p class="step-desc">I generate and refine a hero frame that fixes the palette, form language, and typography before any motion happens.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">03</div>
+        <div class="step-title">Storyboard</div>
+        <p class="step-desc">Shot-by-shot breakdown of camera, pacing, and payoff — the video isn't prompted, it's directed.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">04</div>
+        <div class="step-title">Delivery</div>
+        <p class="step-desc">Final piece optimized for Reels, TikTok, or Shorts, with alternate cuts and aspect ratios on request.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ────────────────────────────────── -->
+<section class="contact">
+  <div class="wrap">
+    <div class="contact-eyebrow">Let's make something · Booking Q3—Q4 2026</div>
+    <h2>Have a brief?<br><em>Send it over.</em></h2>
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="detail-label">Email</div>
+        <a href="mailto:bassantadel650@gmail.com">bassantadel650@gmail.com</a>
+      </div>
+      <div class="contact-item">
+        <div class="detail-label">Discipline</div>
+        <span class="plain">Motion Design · AI Direction</span>
+      </div>
+      <div class="contact-item">
+        <div class="detail-label">Based in</div>
+        <span class="plain">Egypt — Working Globally</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ────────────────────────────────── -->
+<footer>
+  <div class="wrap">
+    <div>© 2026 Bassant Adel</div>
+    <div>Reel Vol. 01 · Updated July 2026</div>
+  </div>
+</footer>
+
+</body>
+</html>
